@@ -1,0 +1,150 @@
+ <!--  الكود الخلفي -->
+
+
+
+<div style="max-width: 820px; margin: 0 auto; text-align: center; font-family: Arial, sans-serif;">
+
+  <!-- حقل الكلمة الأصلي (مخفي) -->
+  <div id="raw-word" style="display:none;">{{Word}}</div>
+
+  <!-- الكبسولة الهادئة بمقاس متناسق -->
+  <div style="display: inline-flex; align-items: center; justify-content: center; gap: 16px; direction: ltr; margin-bottom: 14px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.06); padding: 10px 28px; border-radius: 24px;">
+    <span id="english-only" style="font-size: 38px; font-weight: bold; color: #FF80DD; letter-spacing: 0.5px;"></span> 
+    <span style="color: rgba(255,255,255,0.2); font-size: 22px;">•</span>
+    <span id="arabic-only" style="font-size: 32px; font-weight: bold; color: #00E5FF; direction: rtl;"></span>
+  </div>
+
+  <!-- الصورة بحجم مريح ومثالي (200px) -->
+  <div style="display: flex; align-items: center; justify-content: center; gap: 22px; margin: 12px 0;">
+    <div class="image-box" style="max-height: 200px; border-radius: 12px; overflow: hidden; display: flex; align-items: center; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(0,0,0,0.2); box-shadow: 0 6px 16px rgba(0,0,0,0.35);">
+      <style>
+        .image-box img {
+          max-height: 200px;
+          width: auto;
+          object-fit: contain;
+          transition: transform 0.3s ease;
+        }
+        .image-box:hover img {
+          transform: scale(1.04);
+        }
+      </style>
+      {{Image}}
+    </div>
+
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+      <div>{{Sound}}</div>
+      {{#IPA}}
+      <div style="font-size: 19px; color: #ff4d4d; font-weight: bold;">
+        /{{IPA}}/
+      </div>
+      {{/IPA}}
+    </div>
+  </div>
+
+  <!-- خط فاصل أفقي -->
+  <div style="margin: 16px auto; height: 1px; background: rgba(255, 255, 255, 0.1); width: 90%;"></div>
+
+  <!-- كروت الشرح والمثال مريحة ومالية مركزها -->
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; text-align: left; align-items: stretch;">
+    
+    <!-- Meaning -->
+    {{#Meaning}}
+    <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 12px; padding: 14px 18px; direction: ltr; text-align: left;">
+      <div style="font-size: 14px; color: #00E5FF; font-weight: bold; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.6px;">
+        Meaning
+      </div>
+      <div style="font-size: 17px; color: #e0e0e0; line-height: 1.45; unicode-bidi: isolate;">
+        {{Meaning}}
+      </div>
+    </div>
+    {{/Meaning}}
+
+    <!-- Example -->
+    {{#Example}}
+    <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 12px; padding: 14px 18px; direction: ltr; text-align: left;">
+      <div style="font-size: 14px; color: #FF80DD; font-weight: bold; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.6px;">
+        Example
+      </div>
+      <div style="font-size: 17px; color: #ffffff; line-height: 1.45; unicode-bidi: isolate;">
+        {{Example}}
+      </div>
+    </div>
+    {{/Example}}
+
+  </div>
+
+</div>
+
+<script>
+  (function() {
+    var raw = document.getElementById('raw-word').innerText.trim();
+    
+    // استخراج الكلمة الإنجليزية
+    var engMatch = raw.match(/[a-zA-Z\s]+/g);
+    if (engMatch) {
+      document.getElementById('english-only').innerText = engMatch.join('').trim();
+    } else {
+      document.getElementById('english-only').innerText = raw;
+    }
+    
+    // استخراج العربي بدون تكرار
+    var arabicMatches = raw.match(/[\u0600-\u06FF]+/g);
+    if (arabicMatches && arabicMatches.length > 0) {
+      var uniqueArabic = Array.from(new Set(arabicMatches)).join(' ');
+      document.getElementById('arabic-only').innerText = uniqueArabic;
+    } else {
+      document.getElementById('arabic-only').innerText = '';
+    }
+  })();
+</script>
+========================================================================
+
+  <!-- الكود الامامي-->
+
+
+  
+<div style="max-width: 820px; margin: 0 auto; text-align: center; font-family: Arial, sans-serif;">
+
+  <!-- حقل الكلمة الأصلي (مخفي) -->
+  <div id="raw-word" style="display:none;">{{Word}}</div>
+
+  <!-- الكبسولة الهادئة بنفس النسب -->
+  <div style="display: inline-flex; align-items: center; justify-content: center; margin-bottom: 14px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.06); padding: 10px 28px; border-radius: 24px;">
+    <span id="arabic-only" style="font-size: 38px; font-weight: bold; color: #FF80DD; direction: rtl;"></span>
+  </div>
+
+  <!-- الصورة بنفس الحجم المتناسق (200px) -->
+  <div style="display: flex; align-items: center; justify-content: center; margin: 12px 0;">
+    <div class="image-box" style="max-height: 200px; border-radius: 12px; overflow: hidden; display: flex; align-items: center; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(0,0,0,0.2); box-shadow: 0 6px 16px rgba(0,0,0,0.35);">
+      <style>
+        .image-box img {
+          max-height: 200px;
+          width: auto;
+          object-fit: contain;
+          transition: transform 0.3s ease;
+        }
+        .image-box:hover img {
+          transform: scale(1.04);
+        }
+      </style>
+      {{Image}}
+    </div>
+  </div>
+
+</div>
+
+<script>
+  (function() {
+    var raw = document.getElementById('raw-word').innerText.trim();
+    
+    // استخراج العربي بدون تكرار
+    var arabicMatches = raw.match(/[\u0600-\u06FF]+/g);
+    
+    if (arabicMatches && arabicMatches.length > 0) {
+      var uniqueArabic = Array.from(new Set(arabicMatches)).join(' ');
+      document.getElementById('arabic-only').innerText = uniqueArabic;
+    } else {
+      document.getElementById('arabic-only').innerText = raw;
+    }
+  })();
+</script>
